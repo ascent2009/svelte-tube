@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+html,
+body {
+	/* background: #2f2644; */
+	background: linear-gradient(180deg, #af8acd 0, #2f2644 20%);
+	margin: 0;
+	box-sizing: border-box;
+	font-family: 'Montserrat', sans-serif;
+}
+
+a {
+	appearance: none;
+	text-decoration: none;
+	color: inherit;
+}

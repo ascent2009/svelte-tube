@@ -3,9 +3,12 @@
 
     let { data }: PageProps = $props();
     const {items} = data;
-    const videoId = location.href.slice(location.href.lastIndexOf("/")+1);
+    
+    const videoId = location.pathname.slice(1)
+    
     const findVideo = () => items.find(item => item.id === videoId);
     const {id, channelThumbnail, snippet: { thumbnails, title, channelTitle} } = findVideo();
+    console.log(videoId)
     
 
 </script>

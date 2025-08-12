@@ -1,9 +1,9 @@
-import type { PageServerLoad } from '../$types';
+import type { PageLoad } from '../$types';
 import { api_key } from '@/constants';
 
 const video_http = `https://www.googleapis.com/youtube/v3/videos?`;
 
-export const load: PageServerLoad = async ({ fetch }: Parameters<PageServerLoad>[0]) => {
+export const load: PageLoad = async ({ fetch }: Parameters<PageLoad>[0]) => {
 	try {
 		const res = await fetch(
 			video_http +
