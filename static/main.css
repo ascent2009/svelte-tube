@@ -14,3 +14,10 @@ a {
 	text-decoration: none;
 	color: inherit;
 }
+
+button {
+	appearance: none;
+	background-color: transparent;
+	border: none;
+	outline: none;
+}

@@ -1,39 +1,54 @@
 <script lang="ts">
     import Button, { Label } from '@smui/button';
     import AwardPng from "../assets/awardbowl.png"
+    import SveltubePng from "../assets/sveltube.png"
     
     import type { PageProps } from './$types';
     let { data }: PageProps = $props();
     const {etag, items} = data;
     
-    
-    console.log(items);
+    //
 
+    let search = $state("")
+
+    const inputChange = (val:string) => {
+      search = val;
+      console.log(search);
+    }
+
+    const searchData = () => {
+      if (!search) {
+        return items
+      } 
+      else {
+        return items.filter(item => item.snippet.title.includes(search) || item.snippet.description.includes(search))
+      }
+    };
+    // const {snippet: { title, description} } = searchData();
+    console.log(searchData());
 </script>
 
 
 
 
 <main>
-<!-- <Button 
-    variant="raised"
-    color="primary">
-<Label>This button has a Class</Label></Button> -->
-
-
+  <form class="form">
+    <img src={SveltubePng} alt="sveltube">
+    <input bind:value={search} class="input" type="text" placeholder="Search here" oninput={(e) => inputChange(e.target.value)}/> 
+  </form>
+  
   <ul class="list">
-      {#each items as {id, snippet: {title, thumbnails, description} }(id)}
+      {#each searchData() as {id, snippet: {title, thumbnails, description} }(id)}
         
-          <li class="list-item">
+          <li class={!search ? "list-item" : "list-item-search"}>
             <a href="/{id}">
               <img src={thumbnails.medium.url} alt={id}/>
               <div class="prime-video"><span>VIDEO OF THE DAY</span><img src={AwardPng} alt="award"></div>
-              <div class="title-block"><h1>{title}</h1><h2>{description}</h2></div>
+              <div class="title-block"><h1>{title}</h1><h2>{description.slice(0, 300)}...</h2></div>
             </a>    
           </li>
           
       {/each}
-
   </ul>
  </main> 
 
@@ -55,20 +70,65 @@
 	text-decoration: none;
 	color: inherit;
 }
+main {
+  position: relative;
+}
+
+  .form {
+    position: absolute;
+    width: 65%;
+    /* margin: auto; */
+    top: 2em;
+    left: 12%;
+    z-index: 2;
+    display: flex;
+    gap: 2rem;
+    
+  }
+
+  .form img {
+    width: 160px;
+    /* width: 48px; */
+  } 
+  .input {
+    border: 3px solid #f0eff1;
+    outline: none;
+    border-radius: 2rem;
+    background-color: transparent;
+    padding: 1rem;
+    width: 60%;
+    color: #f0eff1;
+    font-size: 22px;
+  }
+
+  .input::placeholder {
+    color: #d0ced1;
+  }
+
+  input:focus {
+    border: 3px solid #63546e
+  }
   .list {
     background: transparent;
     display: grid;
-    grid-template-columns: repeat(5, auto);
+    grid-template-columns: repeat(5, 19%);
     gap: 2rem;
     list-style: none;
     padding: 0;
     width: 95%;
     margin: auto;
+    padding-top: 9rem;    
     color: #f0eff1;
   }
   .list-item:first-child {
     grid-column-start: 1;
     grid-column-end: 6;
+    height: fit-content;
+  }
+
+  .list-item-search {
+    grid-column-start: inherit;
+    grid-column-end: inherit;
     height: fit-content;
   }
 
@@ -118,14 +178,12 @@
   align-items:center;
  }
 
- .list-item a img:hover {
-  outline: 1px solid white;
+ .list-item a img {
+  border-radius: 1rem;
  }
- .list-item a .title-block h1 {
-    font-size: 16px;
-    margin: 0;
-    opacity: 0.5;
-    font-weight: 400;
+
+ .list-item-search a img {
+  border-radius: 1rem;
  }
  .list-item:first-child a .title-block h2 {
     display: block;
@@ -138,8 +196,23 @@
   display: none;
  }
 
+ .list-item-search a .prime-video {
+  display: none;
+ }
+
  .list-item a .title-block h2{
     display: none;
+ }
+
+.list-item-search a .title-block h2{
+    display: none;
+ }
+ 
+ .list-item-search a .title-block h1 {
+    font-size: 16px;
+    margin: 0;
+    opacity: 0.5;
+    font-weight: 400;
  }
 
  .list-item:first-child a img {
