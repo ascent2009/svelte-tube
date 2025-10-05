@@ -1,11 +1,15 @@
 <script lang="ts">
     import ChannelSvg from "@/assets/youtube.svg"
     import BackPng from "@/assets/backtomain.png"
+    import LikeSvg from "@/assets/like.svg"
+    import RedLikeSvg from "@/assets/redlike.svg"
     import type { PageProps } from '../$types';
+    import LikesComponent from '$lib/components/LikesComponent.svelte';
 
     let toggleDescription = $state(false)
 
     let { data }: PageProps = $props();
+    
     const {items} = data;
     
     const videoId = location.pathname.slice(1)
@@ -18,10 +22,12 @@
         toggleDescription = !toggleDescription;
         console.log('toggleDescription: ', toggleDescription);
     }
+
+    
 </script>
 
 <main class="item-container">
-    <a class="back-link" href="/" title="Back to Home Page"><img src={BackPng} alt="to Main page"></a>
+    <!-- <a class="back-link" href="/" title="Back to Home Page"><img src={BackPng} alt="to Main page"></a> -->
     <iframe class="item-video" src={`https://www.youtube.com/embed/${id}`} title="YouTube video player" frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -34,6 +40,7 @@
         </h4>    
         <h4 class="item-publishedAt">{publishedAt.slice(0,-1).replace("T", " ")}</h4>
         <a class="item-channel-link" title="channel" href={`https://youtube.com/${channelId}`}><img src={ChannelSvg} alt="youtube channel"/><h2>{channelTitle}</h2></a>
+        <!-- <LikesComponent {count} {handleLikes} />  -->
     </div>
 </main>
 
@@ -43,7 +50,7 @@
         flex-direction: column;
         margin: auto;
         width: 80%;
-        height: 100vh;
+        height: fit-content;
         gap: 3rem;
         color: #f0eff1;
         margin-bottom: 2rem;
